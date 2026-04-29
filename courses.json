@@ -1,10 +1,42 @@
 [
   {
     "id": 1,
-    "name": "HTML Basics",
-    "description": "Learn HTML",
-    "target_date": "2026-05-21",
+    "name": "JavaScript Basics",
+    "description": "Learn variables, functions, loops, arrays, and DOM basics.",
+    "target_date": "2026-06-30",
+    "status": "In Progress",
+    "created_at": "2026-04-29T10:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "name": "HTML and CSS Foundations",
+    "description": "Build structured web pages and style them with responsive CSS.",
+    "target_date": "2026-05-31",
+    "status": "Completed",
+    "created_at": "2026-04-29T10:05:00.000Z"
+  },
+  {
+    "id": 3,
+    "name": "Node.js and Express API",
+    "description": "Create REST APIs using Node.js, Express, and JSON file storage.",
+    "target_date": "2026-07-15",
     "status": "Not Started",
-    "created_at": "2026-04-29T11:26:43.019Z"
+    "created_at": "2026-04-29T10:10:00.000Z"
+  },
+  {
+    "id": 4,
+    "name": "Database Fundamentals",
+    "description": "Understand tables, records, SQL queries, and basic database design.",
+    "target_date": "2026-08-20",
+    "status": "Not Started",
+    "created_at": "2026-04-29T10:15:00.000Z"
+  },
+  {
+    "id": 5,
+    "name": "Git and GitHub",
+    "description": "Learn version control, commits, branches, and pushing projects to GitHub.",
+    "target_date": "2026-06-10",
+    "status": "In Progress",
+    "created_at": "2026-04-29T10:20:00.000Z"
   }
 ]
