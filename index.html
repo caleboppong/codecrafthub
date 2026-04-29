@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CodeCraftHub Dashboard</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    input, select, button { margin: 5px; padding: 5px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+    th, td { border: 1px solid #ccc; padding: 8px; }
+    button { cursor: pointer; }
+  </style>
+</head>
+<body>
+
+<h1>CodeCraftHub Dashboard</h1>
+
+<h3>Add Course</h3>
+<input id="name" placeholder="Name">
+<input id="description" placeholder="Description">
+<input id="date" type="date">
+<select id="status">
+  <option>Not Started</option>
+  <option>In Progress</option>
+  <option>Completed</option>
+</select>
+<button onclick="addCourse()">Add</button>
+
+<h3>Courses</h3>
+<table>
+  <thead>
+    <tr>
+      <th>ID</th><th>Name</th><th>Description</th><th>Date</th><th>Status</th><th>Actions</th>
+    </tr>
+  </thead>
+  <tbody id="table"></tbody>
+</table>
+
+<script>
+const API = "http://localhost:5000/api/courses";
+
+async function loadCourses() {
+  const res = await fetch(API);
+  const data = await res.json();
+
+  const table = document.getElementById("table");
+  table.innerHTML = "";
+
+  data.forEach(c => {
+    table.innerHTML += `
+      <tr>
+        <td>${c.id}</td>
+        <td>${c.name}</td>
+        <td>${c.description}</td>
+        <td>${c.target_date}</td>
+        <td>${c.status}</td>
+        <td>
+          <button onclick="deleteCourse(${c.id})">Delete</button>
+        </td>
+      </tr>
+    `;
+  });
+}
+
+async function addCourse() {
+  const course = {
+    name: document.getElementById("name").value,
+    description: document.getElementById("description").value,
+    target_date: document.getElementById("date").value,
+    status: document.getElementById("status").value
+  };
+
+  await fetch(API, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(course)
+  });
+
+  loadCourses();
+}
+
+async function deleteCourse(id) {
+  await fetch(`${API}/${id}`, { method: "DELETE" });
+  loadCourses();
+}
+
+// Load courses on page start
+loadCourses();
+</script>
+
+</body>
+</html>
